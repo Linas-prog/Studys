@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f50078">
+<title>study.</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--pink:#f50078;--pink2:#ff2b91;--bg:#101014;--panel:#1b1b22;--panel2:#24242d;--text:#f7f5f7;--muted:#aaa5ae;--line:#34323b;--shadow:0 18px 50px #0005}
+[data-theme="light"]{--bg:#fff;--panel:#fff;--panel2:#fff2f8;--text:#19151a;--muted:#77717a;--line:#f1d5e3;--shadow:0 14px 40px #d91c7020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:.2s}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:980px;margin:auto;padding:20px 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:white;font-size:25px;font-weight:850;box-shadow:0 7px 22px #f5007844;letter-spacing:-2px}
+.wordmark{font-size:23px;font-weight:800;letter-spacing:-1.1px}.wordmark span{color:var(--pink)}
+.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:18px}
+.eyebrow{color:var(--pink);font-weight:750;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.05;letter-spacing:-1.7px;margin:9px 0 8px}h1 em{font-style:normal;color:var(--pink)}
+.sub{color:var(--muted);margin:0}
+.hero{position:relative;overflow:hidden;padding:27px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(120deg,var(--panel),var(--panel2));box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #f5007818;border-radius:50%;right:-65px;top:-78px}
+.hero .sub{max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 27px}
+.dashboard-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.today-tile,.goal-tile{min-width:0;min-height:145px;border-radius:19px;padding:17px;display:flex;flex-direction:column;justify-content:space-between}
+.today-tile{background:var(--pink);color:#fff;box-shadow:0 12px 28px #f5007833}
+.goal-tile{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.tile-label{font-size:10px;font-weight:850;letter-spacing:1.35px}
+.today-tile strong,.goal-tile strong{font-size:clamp(25px,6vw,36px);line-height:1;letter-spacing:-1.5px;overflow-wrap:anywhere}
+.tile-foot{font-size:11px;opacity:.82}
+.goal-progress-card{padding:14px 16px}
+.goal-progress-card .progress{height:8px;margin:0 0 12px;background:var(--panel2)}
+.goal-progress-card .actions{margin-top:12px}
+.week-card{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-height:150px;padding:15px 12px}
+.week-card>div{min-width:0}
+
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat strong{display:block;font-size:24px;letter-spacing:-.7px}.stat small{color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.4px}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 15px;font-weight:750}
+.primary{background:var(--pink);color:#fff;box-shadow:0 7px 18px #f5007833}.primary:hover{background:var(--pink2)}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--pink);font-weight:800}
+.card h3{margin:10px 0 5px;font-size:17px}.muted{color:var(--muted);font-size:13px}
+.progress{height:6px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:14px 0 7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff73b6);border-radius:20px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+.navinner{display:flex;gap:7px;width:min(680px,100%)}.nav button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px 5px;border-radius:12px;font-size:12px;font-weight:700}.nav button.active{background:var(--panel2);color:var(--pink)}.nav b{display:block;font-size:18px;margin-bottom:2px}
+.view{display:none}.view.active{display:block}
+.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus,.field textarea:focus{border-color:var(--pink)}
+.empty{border:1px dashed var(--line);border-radius:17px;padding:25px;text-align:center;color:var(--muted)}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}.swatches{display:flex;gap:8px}.swatch{border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--panel);color:var(--text);font-weight:700}.swatch.selected{border-color:var(--pink);box-shadow:0 0 0 2px #f5007820}
+.flash{min-height:180px;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:750;padding:24px;cursor:pointer}
+.modalback{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:10}.modal{width:min(500px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modal h2{margin:0 0 8px}.close{float:right}
+.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:var(--pink);color:white;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:20}
+@media(max-width:360px){.today-tile,.goal-tile{padding:13px;min-height:132px}.tile-label{font-size:9px}.week-card{gap:5px;padding:12px 8px}}\n@media(min-width:700px){.app{padding-top:28px}.hero{padding:36px}.stats{max-width:650px}.nav{top:0;bottom:auto;left:auto;right:max(18px,calc((100vw - 980px)/2));width:auto;background:transparent;border:0;padding:20px}.navinner{width:auto}.nav button{padding:8px 12px}.app{padding-top:75px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">S</div><div class="wordmark">study<span>.</span></div></div>
+ <button class="iconbtn" aria-label="Einstellungen" onclick="showView('settings')">⚙</button>
+</header>
+<main>
+<section class="view active" id="home">
+ <div class="hero"><div class="eyebrow">Dein Lernbereich</div><h1>Heute lernst du<br><em>für dich.</em></h1><p class="sub">Alles an einem Ort. Deine Lernsets, Karteikarten und dein Fortschritt – klar strukturiert und in deinem Stil.</p>
+ <div class="actions"><button class="primary" onclick="openCreate()">＋ Lernset erstellen</button><button class="secondary" onclick="showView('library')">Meine Lernsets</button></div></div>
+ <div class="stats">
+  <div class="stat"><strong id="statSets">0</strong><small>Lernsets</small></div>
+  <div class="stat"><strong id="statCards">0</strong><small>Karteikarten</small></div>
+  <div class="stat"><strong id="statDone">0%</strong><small>Fortschritt</small></div>
+ </div>
+ <div class="sectionhead"><h2>Dein Lernüberblick</h2><span class="tag">HEUTE</span></div>
+ <div class="dashboard-pair">
+  <div class="today-tile"><div class="tile-label">HEUTE GELERNT</div><strong id="todayTime">0 Min.</strong><div class="tile-foot">Deine Lernzeit heute</div></div>
+  <div class="goal-tile"><div class="tile-label">TAGESZIEL</div><strong id="goalPercent">0 %</strong><div class="tile-foot" id="goalCaption">von 30 Minuten</div></div>
+ </div>
+ <div class="card goal-progress-card">
+  <div class="progress"><span id="todayBar" style="width:0%"></span></div>
+  <div class="cardtop"><span class="muted">Fortschritt für heute</span><button class="secondary" onclick="changeGoal()">Ziel ändern</button></div>
+  <div class="actions"><button class="primary" id="timerButton" onclick="toggleTimer()">▶ Lernen starten</button></div>
+ </div>
+ <div class="sectionhead"><h2>Diese Woche</h2><span class="muted">Lernzeit pro Tag</span></div>
+ <div class="card week-card" id="weekChart"></div>
+ <div class="sectionhead"><h2>Weiterlernen</h2><button class="secondary" onclick="showView('library')">Alle ansehen</button></div>
+ <div id="recent" class="grid"></div>
+</section>
+<section class="view" id="library">
+ <div class="eyebrow">Bibliothek</div><h1>Deine <em>Lernsets.</em></h1><p class="sub">Erstelle eigene Themen und halte deinen Lernstoff übersichtlich zusammen.</p>
+ <div class="sectionhead"><h2>Alle Lernsets</h2><button class="primary" onclick="openCreate()">＋ Neu</button></div><div id="allsets" class="grid"></div>
+</section>
+<section class="view" id="cards">
+ <div class="eyebrow">Aktiv lernen</div><h1>Kartei<em>karten.</em></h1><p class="sub">Wiederhole Begriffe und Antworten in deinem eigenen Tempo.</p>
+ <div class="field"><label>Lernset auswählen</label><select id="cardSet" onchange="renderFlash()"></select></div>
+ <div class="card"><div class="cardtop"><span class="tag">KARTEIKARTE</span><span class="muted" id="cardCount">0 / 0</span></div><div class="flash" id="flash" onclick="flipCard()">Erstelle zuerst ein Lernset mit Karteikarten.</div><div class="actions"><button class="secondary" onclick="prevCard()">Zurück</button><button class="primary" onclick="flipCard()">Umdrehen</button><button class="secondary" onclick="nextCard()">Weiter</button></div></div>
+</section>
+<section class="view" id="quiz">
+ <div class="eyebrow">Wissen testen</div><h1>Dein <em>Quiz.</em></h1><p class="sub">Teste dich mit den Fragen aus deinen Lernsets.</p>
+ <div class="field"><label>Lernset auswählen</label><select id="quizSet"></select></div>
+ <div id="quizArea" class="card"><p class="muted">Wähle ein Lernset mit Karten aus und starte dein Quiz.</p><button class="primary" onclick="startQuiz()">Quiz starten</button></div>
+</section>
+<section class="view" id="settings">
+ <div class="eyebrow">Darstellung</div><h1>Dein <em>Study.</em></h1><p class="sub">Passe die App an deinen Stil an.</p>
+ <div class="card" style="margin-top:20px"><div class="settingrow"><div><strong>Farbschema</strong><div class="muted">Wähle deinen Hintergrundstil</div></div><div class="swatches"><button class="swatch" id="darkChoice" onclick="setTheme('dark')">Pink & Schwarz</button><button class="swatch" id="lightChoice" onclick="setTheme('light')">Pink & Weiß</button></div></div>
+ <div class="settingrow"><div><strong>Deine Daten</strong><div class="muted">Lernsets werden auf diesem Gerät gespeichert.</div></div><button class="secondary" onclick="exportData()">Export</button></div>
+ <p class="muted">Hinweis: Diese erste Version speichert deine Daten lokal im Browser. Sichere wichtige Inhalte regelmäßig über Export.</p></div>
+</section>
+</main>
+</div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-view="home" onclick="showView('home')"><b>⌂</b>Start</button>
+<button data-view="library" onclick="showView('library')"><b>▤</b>Lernsets</button>
+<button data-view="cards" onclick="showView('cards')"><b>▣</b>Karten</button>
+<button data-view="quiz" onclick="showView('quiz')"><b>✳</b>Quiz</button>
+</div></nav>
+<div class="modalback" id="modal"><div class="modal"><button class="iconbtn close" onclick="closeModal()">×</button><h2>Neues Lernset</h2><p class="muted">Gib deinem Thema einen Namen und füge deine ersten Karten hinzu.</p>
+ <div class="field"><label>Name des Lernsets</label><input id="setName" placeholder="z. B. Biologie – Zellen"></div>
+ <div class="field"><label>Dein Notenziel (optional)</label><select id="grade"><option value="">Noch kein Ziel</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+ <div class="field"><label>Frage / Begriff</label><input id="question" placeholder="Begriff oder Frage"></div>
+ <div class="field"><label>Antwort / Erklärung</label><textarea id="answer" rows="3" placeholder="Antwort oder Erklärung"></textarea></div>
+ <div class="actions"><button class="primary" onclick="saveSet()">Lernset speichern</button><button class="secondary" onclick="addAnother()">Weitere Karte</button></div>
+ <div id="pending" class="muted"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let sets=JSON.parse(localStorage.getItem('study_sets')||'[]'), pending=[], current=0, flipped=false, quizIndex=0, quizScore=0, quizItems=[];
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('study_sets',JSON.stringify(sets));renderAll()}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1900)}
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('study_theme',t);$('darkChoice').classList.toggle('selected',t==='dark');$('lightChoice').classList.toggle('selected',t==='light')}
+setTheme(localStorage.getItem('study_theme')||'dark');
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='cards')fillSelects();if(v==='quiz')fillSelects()}
+function openCreate(){$('modal').style.display='grid';pending=[];$('pending').textContent='';$('setName').value='';$('question').value='';$('answer').value=''}
+function closeModal(){$('modal').style.display='none'}
+function addAnother(){let q=$('question').value.trim(),a=$('answer').value.trim();if(!q||!a){toast('Bitte Frage und Antwort ausfüllen.');return}pending.push({q,a});$('pending').textContent=pending.length+' Karte(n) vorbereitet';$('question').value='';$('answer').value='';$('question').focus()}
+function saveSet(){let name=$('setName').value.trim();let q=$('question').value.trim(),a=$('answer').value.trim();if(q&&a)pending.push({q,a});if(!name||!pending.length){toast('Bitte Namen und mindestens eine Karte eingeben.');return}sets.push({id:Date.now(),name,grade:$('grade').value,cards:pending,learned:0});persist();closeModal();toast('Lernset gespeichert.');}
+function percent(s){return s.cards.length?Math.round((s.learned||0)/s.cards.length*100):0}
+function setCard(s){return `<article class="card"><div class="cardtop"><span class="tag">LERNSET</span><span class="muted">${s.cards.length} Karten</span></div><h3>${esc(s.name)}</h3><div class="muted">${s.grade?'Notenziel: '+s.grade:'Kein Notenziel festgelegt'}</div><div class="progress"><span style="width:${percent(s)}%"></span></div><div class="cardtop"><span class="muted">${percent(s)} % gelernt</span><button class="secondary" onclick="chooseSet(${s.id})">Öffnen</button></div></article>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){$('statSets').textContent=sets.length;$('statCards').textContent=sets.reduce((n,s)=>n+s.cards.length,0);$('statDone').textContent=(sets.length?Math.round(sets.reduce((n,s)=>n+percent(s),0)/sets.length):0)+'%';$('recent').innerHTML=sets.length?sets.slice(-3).reverse().map(setCard).join(''):'<div class="empty">Noch keine Lernsets vorhanden.<br>Erstelle dein erstes Thema.</div>';$('allsets').innerHTML=sets.length?sets.map(setCard).join(''):'<div class="empty">Deine Bibliothek ist noch leer.</div>';fillSelects()}
+function chooseSet(id){let s=sets.find(x=>x.id===id);if(!s)return;$('cardSet').value=id;showView('cards');renderFlash()}
+function fillSelects(){['cardSet','quizSet'].forEach(id=>{let el=$(id),old=el.value;el.innerHTML=sets.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')||'<option value="">Noch keine Lernsets</option>';if(sets.some(s=>String(s.id)===old))el.value=old})}
+function activeSet(id='cardSet'){return sets.find(s=>s.id===Number($(id).value))}
+function renderFlash(){let s=activeSet();current=0;flipped=false;if(!s||!s.cards.length){$('flash').textContent='Hier gibt es noch keine Karteikarten.';$('cardCount').textContent='0 / 0';return}showCard(s)}
+function showCard(s){$('flash').textContent=flipped?s.cards[current].a:s.cards[current].q;$('cardCount').textContent=(current+1)+' / '+s.cards.length}
+function flipCard(){let s=activeSet();if(!s||!s.cards.length)return;flipped=!flipped;showCard(s);if(flipped){s.learned=Math.min(s.cards.length,(s.learned||0)+1);persist()}}
+function nextCard(){let s=activeSet();if(!s||!s.cards.length)return;current=(current+1)%s.cards.length;flipped=false;showCard(s)}
+function prevCard(){let s=activeSet();if(!s||!s.cards.length)return;current=(current-1+s.cards.length)%s.cards.length;flipped=false;showCard(s)}
+function startQuiz(){let s=activeSet('quizSet');if(!s||!s.cards.length){$('quizArea').innerHTML='<p class="muted">Bitte wähle ein Lernset mit Karten aus.</p>';return}quizItems=[...s.cards].sort(()=>Math.random()-.5);quizIndex=0;quizScore=0;showQuestion()}
+function showQuestion(){let item=quizItems[quizIndex];$('quizArea').innerHTML=`<div class="cardtop"><span class="tag">FRAGE ${quizIndex+1} VON ${quizItems.length}</span><span class="muted">${quizScore} richtig</span></div><h2 style="margin:18px 0">${esc(item.q)}</h2><div class="field"><label>Deine Antwort</label><textarea id="quizAnswer" rows="3" placeholder="Schreibe deine Antwort..."></textarea></div><button class="primary" onclick="checkAnswer()">Antwort prüfen</button>`}
+function checkAnswer(){let s=activeSet('quizSet'),given=$('quizAnswer').value.trim().toLowerCase(),correct=quizItems[quizIndex].a.toLowerCase();if(!given){toast('Gib zuerst eine Antwort ein.');return}let ok=given===correct;if(ok)quizScore++;$('quizArea').innerHTML=`<div class="eyebrow">${ok?'Richtig':'Lösung'}</div><h2>${ok?'Sehr gut!':'Schau dir die Antwort an.'}</h2><p>${esc(quizItems[quizIndex].a)}</p><p class="muted">Dein Ergebnis: ${quizScore} von ${quizIndex+1}</p><button class="primary" onclick="nextQuestion()">${quizIndex+1===quizItems.length?'Ergebnis anzeigen':'Weiter'}</button>`}
+function nextQuestion(){quizIndex++;if(quizIndex>=quizItems.length){$('quizArea').innerHTML=`<div class="eyebrow">Abgeschlossen</div><h2>${quizScore} von ${quizItems.length} richtig</h2><p class="muted">Du hast das Quiz beendet. Wiederhole die Karten gern noch einmal.</p><button class="primary" onclick="startQuiz()">Nochmal üben</button>`;return}showQuestion()}
+function exportData(){let blob=new Blob([JSON.stringify(sets,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='study-lernsets.json';a.click();URL.revokeObjectURL(url)}
+
+// Lernzeit: wird nur gezählt, wenn der Nutzer den Lerntimer startet.
+let studyLog = JSON.parse(localStorage.getItem('study_time_log') || '{}');
+let studyGoal = Number(localStorage.getItem('study_daily_goal') || 30);
+let timerStartedAt = null, timerInterval = null;
+function dayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function secondsFor(key){return Number(studyLog[key]||0)}
+function currentTodaySeconds(){return secondsFor(dayKey())+(timerStartedAt?Math.max(0,Math.floor((Date.now()-timerStartedAt)/1000)):0)}
+function fmtTime(sec){let mins=Math.floor(sec/60),hrs=Math.floor(mins/60);return hrs?hrs+' Std. '+(mins%60)+' Min.':mins+' Min.'}
+function saveTime(){localStorage.setItem('study_time_log',JSON.stringify(studyLog))}
+function drawTime(){
+ let sec=currentTodaySeconds(),mins=Math.floor(sec/60),pct=Math.min(100,Math.round(mins/studyGoal*100));
+ $('todayTime').textContent=fmtTime(sec);$('todayBar').style.width=pct+'%';$('goalCaption').textContent='von '+studyGoal+' Minuten';$('goalPercent').textContent=pct+' %';
+ $('timerButton').textContent=timerStartedAt?'Ⅱ Lernen pausieren':'▶ Lernen starten';
+ let now=new Date(),start=new Date(now);start.setDate(now.getDate()-6);let labels=['So','Mo','Di','Mi','Do','Fr','Sa'],days=[];
+ for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);days.push({key:dayKey(d),label:labels[d.getDay()]})}
+ let vals=days.map(x=>Math.floor(secondsFor(x.key)/60)+(x.key===dayKey()?Math.floor((timerStartedAt?Math.max(0,(Date.now()-timerStartedAt)/1000):0)/60):0));
+ let max=Math.max(30,...vals);
+ $('weekChart').innerHTML=days.map((d,i)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;height:100%"><small class="muted">${vals[i]}m</small><div style="height:78px;width:100%;display:flex;align-items:end;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="width:100%;height:${Math.max(4,vals[i]/max*100)}%;background:linear-gradient(180deg,var(--pink2),var(--pink));border-radius:8px"></div></div><small class="muted">${d.label}</small></div>`).join('');
+}
+function toggleTimer(){
+ if(!timerStartedAt){timerStartedAt=Date.now();timerInterval=setInterval(drawTime,1000);toast('Lernzeit läuft. Viel Erfolg!')}
+ else{let elapsed=Math.max(0,Math.floor((Date.now()-timerStartedAt)/1000));let k=dayKey();studyLog[k]=secondsFor(k)+elapsed;saveTime();timerStartedAt=null;clearInterval(timerInterval);timerInterval=null;toast('Lernzeit gespeichert.')}
+ drawTime();
+}
+function changeGoal(){let n=prompt('Wie viele Minuten möchtest du täglich lernen?',String(studyGoal));if(n===null)return;n=Number(n);if(!Number.isFinite(n)||n<1||n>1440){toast('Bitte gib ein Tagesziel zwischen 1 und 1440 Minuten ein.');return}studyGoal=Math.round(n);localStorage.setItem('study_daily_goal',studyGoal);drawTime()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timerStartedAt){let elapsed=Math.max(0,Math.floor((Date.now()-timerStartedAt)/1000));let k=dayKey();studyLog[k]=secondsFor(k)+elapsed;saveTime();timerStartedAt=Date.now()}});
+renderAll();drawTime();
+</script>
+</body></html>
